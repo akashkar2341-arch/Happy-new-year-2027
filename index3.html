@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027, Kisnu ❤️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1b0a2e, #090412 70%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* Canvas for Bomb Blast / Fireworks */
+  #blastCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Screen Shake Effect */
+  .shake {
+    animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  @keyframes screenShake {
+    10%, 90% { transform: translate3d(-3px, 2px, 0); }
+    20%, 80% { transform: translate3d(5px, -3px, 0); }
+    30%, 50%, 70% { transform: translate3d(-6px, 4px, 0); }
+    40%, 60% { transform: translate3d(6px, -4px, 0); }
+  }
+
+  /* Bomb Intro Screen */
+  #intro-screen {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    z-index: 10;
+  }
+
+  .bomb-icon {
+    font-size: 90px;
+    animation: fusePulse 0.6s infinite alternate;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 20px #ff4d6d);
+  }
+
+  @keyframes fusePulse {
+    from { transform: scale(1) rotate(-5deg); }
+    to { transform: scale(1.18) rotate(5deg); }
+  }
+
+  .wish-banner {
+    display: none;
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.2); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .title-glow {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3, #ffd166, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(255, 117, 140, 0.4);
+    margin-bottom: 10px;
+  }
+
+  /* Main Container */
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 650px;
+    width: 100%;
+    margin: 20px auto;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 10;
+  }
+
+  /* Love Letter Styling */
+  .letter-text {
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: #f3e8ff;
+    text-align: left;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+
+  .letter-text p {
+    margin-bottom: 14px;
+  }
+
+  .letter-text::-webkit-scrollbar {
+    width: 6px;
+  }
+  .letter-text::-webkit-scrollbar-thumb {
+    background: #a855f7;
+    border-radius: 10px;
+  }
+
+  /* Buttons */
+  .btn {
+    background: linear-gradient(45deg, #ff4d6d, #a855f7);
+    border: none;
+    color: white;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(168, 85, 247, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn:hover, .btn:active {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.7);
+  }
+
+  /* Password Input */
+  input[type="password"] {
+    width: 100%;
+    max-width: 280px;
+    padding: 12px 18px;
+    border-radius: 50px;
+    border: 2px solid #a855f7;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    font-size: 1.1rem;
+    text-align: center;
+    outline: none;
+    margin-top: 15px;
+    letter-spacing: 3px;
+  }
+
+  .hint {
+    color: #ffd166;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .error-msg {
+    color: #ff4d6d;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    min-height: 20px;
+  }
+
+  /* Gift Boxes Grid */
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+  }
+
+  .gift-box {
+    background: linear-gradient(145deg, #2e1065, #1e1b4b);
+    border: 2px solid #c084fc;
+    border-radius: 16px;
+    padding: 25px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gift-box:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(192, 132, 252, 0.45);
+  }
+
+  .gift-icon {
+    font-size: 3.5rem;
+    display: block;
+    animation: bounce 1.8s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .gift-opened {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffd166;
+    cursor: default;
+  }
+
+  .gift-opened .gift-icon {
+    animation: none;
+  }
+
+  /* Special A+K Heart Box */
+  .special-heart {
+    font-size: 3.8rem !important;
+    animation: heartbeat 0.9s infinite !important;
+    filter: drop-shadow(0 0 18px #a855f7);
+  }
+
+  .ak-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 14px;
+    background: linear-gradient(45deg, #a855f7, #ec4899);
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px #a855f7;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  /* Floating background hearts */
+  .bg-heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    opacity: 0.5;
+    animation: floatUp linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    to {
+      transform: translateY(-110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="blastCanvas"></canvas>
+
+<!-- SECTION 1: Bomb Blast Intro -->
+<div id="intro-screen">
+  <div id="bomb-countdown">
+    <div class="bomb-icon">💣</div>
+    <h2 style="color: #ffd166;">Incoming Surprise for Kisnu...</h2>
+    <p id="timer-text" style="font-size: 2.5rem; font-weight: 700; margin-top: 10px;">3</p>
+  </div>
+
+  <div class="wish-banner" id="wish-banner">
+    <h1 class="title-glow">Happy New Year 2027!</h1>
+    <h2 style="color: #f3e8ff; margin-bottom: 10px;">My Dearest Wife, Kisnu 💜</h2>
+    <p style="color: #cbd5e1;">May our love shine brighter with every passing second.</p>
+    <button class="btn" onclick="showLetter()">Read My Letter 💌</button>
+  </div>
+</div>
+
+<!-- SECTION 2: Long Love Letter -->
+<div class="card" id="letter-section">
+  <h2 class="title-glow" style="font-size: 2.3rem; text-align: center; margin-bottom: 15px;">My Love Letter To You</h2>
+  <div class="letter-text">
+    <p><strong>My Dearest Kisnu,</strong></p>
+    <p>Happy New Year 2027, my love! As the clock strikes midnight and a brand new year begins, the very first thing—and the only thing—in my heart is gratitude for having you by my side as my wife. You are not just my partner; you are my peace, my strength, my laughter, and my home.</p>
+    <p>Looking back at every moment we have shared together, I realize how lucky I am. Every smile of yours makes my bad days disappear, and every conversation we have reminds me why I fell in love with you all over again. Thank you for being patient with me, for understanding me even when I don't say a word, and for filling my life with so much warmth and care.</p>
+    <p>As we step into 2027 together, I want to make a few promises to you from the bottom of my heart: I promise to stand beside you through every high and every low. I promise to keep making you laugh, to protect your smile, to respect your dreams, and to love you more fiercely with every single day that passes.</p>
+    <p>No matter how many years come and go, my hand will always reach for yours. May 2027 bring you endless happiness, good health, success in everything you wish for, and countless beautiful memories for the two of us to cherish forever.</p>
+    <p>I love you more than words on this screen could ever explain. Here’s to another year of us, my beautiful wife. You mean the entire world to me.</p>
+    <p style="text-align: right; margin-top: 20px;"><strong>Forever yours,<br>Your Husband (A) 💜</strong></p>
+  </div>
+  <div style="text-align: center;">
+    <button class="btn" onclick="showPassword()">Unlock Your Gifts 🎁</button>
+  </div>
+</div>
+
+<!-- SECTION 3: Password Lock -->
+<div class="card" id="password-section" style="text-align: center;">
+  <h2 class="title-glow" style="font-size: 2.2rem;">Secret Gift Vault 🔒</h2>
+  <p style="color: #e2e8f0;">Enter the secret password to unlock your 4 New Year gifts!</p>
+  <p class="hint">Hint: our wedding password</p>
+  <input type="password" id="pass-input" placeholder="Enter password">
+  <div class="error-msg" id="error-msg"></div>
+  <button class="btn" onclick="checkPassword()">Unlock Now 🔓</button>
+</div>
+
+<!-- SECTION 4: 4 Gift Boxes -->
+<div class="card" id="gifts-section" style="text-align: center;">
+  <h2 class="title-glow" style="font-size: 2.2rem;">Pick & Open Your Gifts!</h2>
+  <p style="color: #e2e8f0;">Tap each box to blast it open. One box hides something extra special for us! 💜</p>
+  <div class="gift-grid" id="gift-grid">
+    <!-- Boxes generated by JS -->
+  </div>
+</div>
+
+<script>
+  /* =========================
+     1. BOMB BLAST / CONFETTI ENGINE
+     ========================= */
+  const canvas = document.getElementById('blastCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function triggerBombBlast(x = window.innerWidth / 2, y = window.innerHeight / 2, count = 130) {
+    // Screen shake
+    document.body.classList.remove('shake');
+    void document.body.offsetWidth; // trigger reflow
+    document.body.classList.add('shake');
+
+    const colors = ['#ff4d6d', '#ffd166', '#a855f7', '#06d6a0', '#ff758c', '#ffffff', '#c084fc'];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 14 + 3;
+      particles.push({
+        x: x,
+        y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2,
+        size: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1,
+        decay: Math.random() * 0.015 + 0.01,
+        gravity: 0.22
+      });
+    }
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.life -= p.decay;
+
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  /* Floating background hearts */
+  function createFloatingHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'bg-heart';
+    heart.innerText = ['💜', '💖', '✨', '💕'][Math.floor(Math.random() * 4)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }
+  setInterval(createFloatingHeart, 700);
+
+  /* =========================
+     2. INTRO COUNTDOWN & BLAST
+     ========================= */
+  let count = 3;
+  const timerText = document.getElementById('timer-text');
+  const countdown = setInterval(() => {
+    count--;
+    if (count > 0) {
+      timerText.innerText = count;
+    } else {
+      clearInterval(countdown);
+      document.getElementById('bomb-countdown').style.display = 'none';
+      document.getElementById('wish-banner').style.display = 'block';
+      triggerBombBlast(window.innerWidth / 2, window.innerHeight / 2, 180);
+      setTimeout(() => triggerBombBlast(window.innerWidth * 0.3, window.innerHeight * 0.4, 90), 300);
+      setTimeout(() => triggerBombBlast(window.innerWidth * 0.7, window.innerHeight * 0.4, 90), 550);
+    }
+  }, 900);
+
+  /* =========================
+     3. NAVIGATION FLOW
+     ========================= */
+  function showLetter() {
+    document.getElementById('intro-screen').style.display = 'none';
+    document.getElementById('letter-section').style.display = 'block';
+  }
+
+  function showPassword() {
+    document.getElementById('letter-section').style.display = 'none';
+    document.getElementById('password-section').style.display = 'block';
+  }
+
+  function checkPassword() {
+    const input = document.getElementById('pass-input').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+    if (input === 'ak2341') {
+      errorMsg.innerText = '';
+      document.getElementById('password-section').style.display = 'none';
+      document.getElementById('gifts-section').style.display = 'block';
+      setupGifts();
+      triggerBombBlast(window.innerWidth / 2, window.innerHeight / 2, 100);
+    } else {
+      errorMsg.innerText = 'Wrong password! Try again, my love (Hint: our wedding password)';
+    }
+  }
+
+  /* =========================
+     4. 4 GIFT BOXES LOGIC
+     ========================= */
+  function setupGifts() {
+    const grid = document.getElementById('gift-grid');
+    grid.innerHTML = '';
+
+    // 3 boxes have gifts & cake, 1 box has the 💜 A+K heart
+    const contents = [
+      { icon: '🎂', title: 'Sweet Cake & Gifts!', sub: 'Chocolate cake & surprises just for you!' },
+      { icon: '🎁', title: 'Lovely Gifts & Cake!', sub: 'Wrapped with endless love for 2027!' },
+      { icon: '🧁', title: 'Cake & Warm Hugs!', sub: 'Sweet treats for the sweetest wife!' },
+      { icon: '💜', title: 'A + K Forever!', sub: 'My heart belongs only to you, Kisnu!', special: true }
+    ];
+
+    // Shuffle so the heart is hidden in a random box each time
+    for (let i = contents.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [contents[i], contents[j]] = [contents[j], contents[i]];
+    }
+
+    contents.forEach((item, index) => {
+      const box = document.createElement('div');
+      box.className = 'gift-box';
+      box.innerHTML = `
+        <span class="gift-icon">🎁</span>
+        <p style="margin-top: 8px; font-weight: 600;">Gift Box ${index + 1}</p>
+        <p style="font-size: 0.78rem; color: #c084fc;">Tap to blast open!</p>
+      `;
+
+      box.onclick = function (e) {
+        if (box.classList.contains('gift-opened')) return;
+        box.classList.add('gift-opened');
+
+        // Trigger bomb blast at the box location
+        const rect = box.getBoundingClientRect();
+        triggerBombBlast(rect.left + rect.width / 2, rect.top + rect.height / 2, item.special ? 200 : 120);
+
+        if (item.special) {
+          box.innerHTML = `
+            <span class="gift-icon special-heart">💜</span>
+            <div class="ak-badge">A + K</div>
+            <p style="font-size: 0.85rem; margin-top: 8px; color: #ffd166;">${item.sub}</p>
+          `;
+        } else {
+          box.innerHTML = `
+            <span class="gift-icon">${item.icon}</span>
+            <p style="margin-top: 8px; font-weight: 600; color: #ffd166;">${item.title}</p>
+            <p style="font-size: 0.8rem; color: #e2e8f0; margin-top: 4px;">${item.sub}</p>
+          `;
+        }
+      };
+
+      grid.appendChild(box);
+    });
+  }
+</script>
+
+</body>
+</html>
